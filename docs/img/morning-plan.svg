@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-label="Morning plan in Claude"><style>
-text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif;fill:#1d1d1f}
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif;fill:#2e3339}
 .m{fill:#8a8f98} .b{font-weight:600} .w{fill:#c2410c}
 .fade{animation:in .6s ease both}
 @keyframes in{from{opacity:0}to{opacity:1}}
