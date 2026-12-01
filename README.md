@@ -1,118 +1,68 @@
-<h1 align="center">Things MCP</h1>
+# Things MCP
 
-<p align="center">Find and manage Things 3 tasks from a conversation.</p>
+**Let Claude run your Things 3.** It reads your lists, files loose to-dos into the right project, turns meeting notes into tasks, and preps the work before you get to it. Read-only until you say otherwise. Built for Claude, works in ChatGPT too.
 
-<p align="center">
-  <strong>macOS</strong> · Things 3 · 20 tools · Read-only by default
-</p>
+![Claude triaging a Things Today list](docs/img/hero-triage.svg)
 
-<p align="center">
-  <a href="https://github.com/mathiswrong/Things-MCP/releases/latest"><strong>Download the extension</strong></a> ·
-  <a href="docs/README.md">Documentation</a> ·
-  <a href="docs/DAILY-USE.md">Daily use</a> ·
-  <a href="docs/TROUBLESHOOTING.md">Get help</a>
-</p>
+## Install in 2 minutes (Claude Desktop or Cowork, macOS)
 
----
+1. Open Things 3 and leave it running.
+2. Download the `.mcpb` file from [Releases](https://github.com/mathiswrong/Things-MCP/releases/latest) and open it. Claude offers to install it.
+3. Want Claude to make changes? Settings > Extensions > Things MCP > Configure > turn on **Allow changes**.
+4. Quit Claude (Cmd+Q), reopen, start a new chat: "Check my Things connection."
 
-Things MCP connects compatible MCP clients to the Things app on your Mac through its supported automation interfaces. Manage tasks, projects, areas and tags. Create checklists and project templates, set reminders, duplicate items and move projects with descendant summaries. The bridge runs on your Mac without a companion app or project-operated service.
+ChatGPT and other MCP clients: see [Other clients](#other-clients).
 
-> [!IMPORTANT]
-> **Open Things 3 before launching your LLM client.**
+## What it looks like
+
+Hourly runs, Gmail drafts and meeting notes come from your client's scheduled tasks and its other connectors. Things MCP handles the Things side.
+
+### 1. Clear my Today list every hour
+
+> **You:** Every hour, go through my Today list. File anything loose into its project, do the prep you can, and tell me the one thing I should do next.
 >
-> Things must already be running on the Mac hosting Things MCP before you open your AI app or browser conversation. Otherwise, you may see **“unable to connect to server”**. Keep Things running while you use the connection.
+> **Claude:** Filed 3 to-dos: "Improve the repo README" into Things MCP, "Book flights" into Travel, "Pay invoice 1095" into Finance. Prepped 2: a draft reply to a client is in Gmail, and a research note is in the to-do's notes. **Next: call the accountant (10 min).**
+
+![Today list before and after triage](docs/img/before-after-today.svg)
+
+### 2. Turn meetings into to-dos
+
+> **You:** After each meeting, add my action items to my Things Inbox, tagged meeting, with the takeaways in the notes.
 >
-> **Already seeing the error?** Open Things, fully quit and reopen your desktop client (or reload your browser client), then start a new conversation and check the connection.
+> **Claude:** Checked 2 meetings. Added 3 to-dos: "Send Sam the 2027 budget sheet", "Share the analytics login", "Book follow-up for Jan 8". Skipped 1 meeting already synced.
 
-## Install
+![A to-do created from a meeting, with takeaways in the notes](docs/img/meeting-todo.svg)
 
-| Your client | Setup route |
+### 3. Clean up the Inbox
+
+> **You:** Look at my Inbox. Move each to-do into the project it belongs to. Leave the unclear ones and list them.
+>
+> **Claude:** Moved 9 of 12. Left 3 for you: "call Jo", "1pm thing", "upload new". Here's why each was unclear...
+
+### 4. Plan my morning
+
+> **You:** What's due this week, what's overdue, and what can I knock out before noon?
+>
+> **Claude:** 2 overdue, 5 due by Friday. Before noon: 3 quick ones (15 min total)...
+
+![Morning plan in Claude](docs/img/morning-plan.svg)
+
+## What it can do
+
+| Area | Examples |
 | --- | --- |
-| **Claude Desktop on macOS** | [Download the `.mcpb` extension](https://github.com/mathiswrong/Things-MCP/releases/latest). No Terminal or separate runtime installation. |
-| **Cowork on a Mac** | [Use the same desktop extension](packaging/INSTALL.md#cowork-on-a-mac), then check the connection in a new Cowork task. |
-| **ChatGPT in a browser** | [Set up a private tunnel](docs/CHATGPT.md). First-time setup requires developer commands. |
-| **Other MCP clients** | [Configure the local transport](docs/OTHER-CLIENTS.md). Setup and compatibility depend on the host. |
+| Find | Search to-dos, projects, areas, tags; Today, Upcoming, Logbook; date filters |
+| Plan | Create Inbox to-dos, edit titles and notes, set deadlines and dates, complete or reopen |
+| Organize | Move to-dos and projects, manage areas and tags, with a summary of what moved |
+| Checklists and templates | Checklists, project templates, duplicates, reminders |
+| Clean up | Trash, behind a separate permission, and restore from Trash |
 
-### Claude Desktop
+## Safe by default
 
-1. Download the `.mcpb` package from [Releases](https://github.com/mathiswrong/Things-MCP/releases).
-2. **Open Things 3 first, then launch Claude Desktop.** If the client is already open and cannot connect, fully quit and reopen it after Things is running. Open the downloaded package and select **Install**. The desktop client supplies the runtime; no configuration editing or Terminal commands are needed.
-3. Open **Settings > Extensions > Things MCP > Configure**. Enable **Allow changes** if you want to manage tasks, then select **Save**. New installations start read-only.
-4. Start a new conversation and ask: **Use Things MCP to check the connection without reading or changing tasks.** Allow macOS Automation access to Things if prompted.
-5. With **Allow changes** enabled, try: **Use Things MCP to create an Inbox task called “Try Things MCP”, then read it back.**
-
-### Cowork on a Mac
-
-For **Cowork on a Mac**, use the same extension, start a new task, and select **Cowork**. Follow the [Cowork installation and connection check](packaging/INSTALL.md#cowork-on-a-mac) for the steps, permission setting, and tested versions.
-
-### ChatGPT browser chats
-
-1. **Open Things 3 on your Mac before opening ChatGPT.** Follow [ChatGPT setup](docs/CHATGPT.md) to connect a private tunnel on your Mac to your own account. First-time setup is currently an advanced installation.
-2. Enable **Allow changes from remote connections** in the extension settings and select **Save** if you want to manage tasks through the tunnel.
-3. Start a new conversation with the connection enabled and ask it to check the Things MCP connection. After setup, the background connection starts at login and does not need an open Terminal.
-
-Other clients can use the standard local MCP transport. See [other MCP clients](docs/OTHER-CLIENTS.md). A model needs a client that supports tools; support for MCP alone does not guarantee compatibility with every host.
-
-## What works
-
-| Workflow | What you can do |
-| --- | --- |
-| **Find and review** | Search tasks, projects, areas and tags; query built-in lists and date filters. |
-| **Plan your day** | Create tasks, edit notes, schedule dates, set deadlines, complete and reopen tasks. |
-| **Organize your work** | Manage projects, areas and tags; move projects with task counts and descendant summaries. |
-| **Checklists and templates** | Create checklists and project templates, duplicate items, set reminders and Evening through Things URLs. |
-| **Clean up deliberately** | Move items to recoverable Trash with separate permission; restore open tasks and projects. |
-
-<details>
-<summary><strong>See the full operation list for version 1.0.4</strong></summary>
-
-| Operation | Version 1.0.4 |
-|---|---|
-| Search and read to-dos, projects, areas, and tags | Available |
-| Create an Inbox to-do | Available |
-| Edit a to-do's title and notes | Available |
-| Set or clear a deadline | Available |
-| Schedule a to-do on a calendar date | Available |
-| Complete, cancel, or reopen a to-do | Available |
-| Create and edit projects, areas, and tags | Available |
-| Built-in list queries and project/area filters | Available |
-| Moves between supported lists, projects, and areas | Available |
-| Delete an individual task to Trash | Available with Trash permission |
-| Create, replace, append or prepend checklist rows | Available through Things URLs |
-| Create project templates with headings | Available through Things URLs |
-| Move a task to an existing heading | Available through Things URLs |
-| Duplicate a task or project | Available through Things URLs |
-| Set Evening or a reminder time | Available through Things URLs |
-| Restore open tasks and projects from Trash | Available |
-| Delete projects, areas and tags | Available with container permission |
-| Tag assignment, hierarchy and keyboard shortcuts | Available |
-| Counts, selection, date filters and resumable searches | Available |
-| Edit section headings inside a project | Not available |
-| Create or change repeating schedules | Not available |
-
-</details>
-
-Project moves return task counts and observed descendant changes in the same receipt. See [project move results](docs/CAPABILITIES.md#project-move-results) for the counts, changed-task details and read-back limits.
-
-URL operations require [one-time local setup](docs/URL-OPERATIONS.md) for edits and duplication. Their receipts say **“Sent to Things; result not verified”** because Things does not expose complete read-back for those fields.
-
-Native repeat-rule editing, full checklist/heading reads, arbitrary ordering and verified whole-library maintenance are unavailable. [The capability reference](docs/CAPABILITIES.md) explains field limits, search behavior, and unavailable features. Tools return their current implementation status through `things_capabilities`.
-
-## Try it in a conversation
-
-Start with a connection check:
-
-> Use Things MCP to check the connection without reading or changing tasks.
-
-Then try a read:
-
-> Show up to ten open Inbox tasks, without notes.
-
-With **Allow changes** enabled:
-
-> Create one Inbox task called “Try Things MCP”, then read it back.
-
-[More everyday examples →](docs/DAILY-USE.md)
+- Read-only on install. Writes need you to flip **Allow changes**.
+- Every edit checks the item's revision first and is refused if the item changed, so Claude doesn't write over a change you just made.
+- Trash and deletes need their own permission.
+- No Things Cloud login, no database writes, no shell access.
 
 ## Requirements
 
@@ -122,6 +72,16 @@ With **Allow changes** enabled:
 - For remote access, the Mac must remain awake, online, and signed in.
 
 Things and client subscriptions are separate products. This repository does not include Things, a subscription, or a vendor runtime license grant.
+
+## Other clients
+
+### ChatGPT browser chats
+
+1. **Open Things 3 on your Mac before opening ChatGPT.** Follow [ChatGPT setup](docs/CHATGPT.md) to connect a private tunnel on your Mac to your own account. First-time setup is currently an advanced installation.
+2. Enable **Allow changes from remote connections** in the extension settings and select **Save** if you want to manage tasks through the tunnel.
+3. Start a new conversation with the connection enabled and ask it to check the Things MCP connection. After setup, the background connection starts at login and does not need an open Terminal.
+
+Other clients can use the standard local MCP transport. See [other MCP clients](docs/OTHER-CLIENTS.md). A model needs a client that supports tools; support for MCP alone does not guarantee compatibility with every host.
 
 ## Your data and permissions
 
