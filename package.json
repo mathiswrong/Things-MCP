@@ -41,7 +41,7 @@
   },
   "overrides": {
     "tmp": "0.2.7",
-    "node-forge": "1.4.3",
+    "node-forge": "1.4.4",
     "@anthropic-ai/mcpb": {
       "zod": "4.6.7"
     }
