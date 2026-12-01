@@ -18,3 +18,4 @@ This map routes maintenance work to the subject that owns it.
 | Tools and limits | [Tool Contract](reference/planned-tool-contract.md), [Inventory](reference/capability-inventory.md), [Limits](reference/known-capability-limits.md) |
 | Verification and publication | [Capability Audit](concepts/capability-audit.md), [Feasibility](guides/feasibility-audit.md), [Release](guides/release-readiness.md) |
 | Installation | [Setup and Diagnostics](guides/setup-and-diagnostics.md) |
+| Public README structure and example assets | [README Order](decisions/readme-leads-with-safety-before-examples.md), [Example Images](decisions/synthetic-svg-example-images.md) |
