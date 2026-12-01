@@ -13,9 +13,37 @@
 
 ChatGPT and other MCP clients: see [Other clients](#other-clients).
 
+## What it can do
+
+| Area | Examples |
+| --- | --- |
+| Find | Search to-dos, projects, areas, tags; Today, Upcoming, Logbook; date filters |
+| Plan | Create Inbox to-dos, edit titles and notes, set deadlines and dates, complete or reopen |
+| Organize | Move to-dos and projects, manage areas and tags, with a summary of what moved |
+| Checklists and templates | Checklists, project templates, duplicates, reminders |
+| Clean up | Trash, behind a separate permission, and restore from Trash |
+
+## Safe by default
+
+- Read-only on install. Writes need you to flip **Allow changes**.
+- Every edit checks the item's revision first and is refused if the item changed, so Claude doesn't write over a change you just made.
+- Trash and deletes need their own permission.
+- No Things Cloud login, no database writes, no shell access.
+
+## Bonus: automate it
+
+Things MCP reads and edits your tasks. Pair it with Claude Desktop's scheduled tasks and a coding agent, and it keeps work moving without you.
+
+- **Triage your Inbox.** Claude moves each to-do into the project it belongs to and lists the ones it couldn't place.
+- **Triage your Today.** Claude files loose to-dos into their projects and tells you the one thing to do next.
+- **Leave notes for your agent inside the task.** Write instructions in a to-do's notes, like "draft a reply, under 100 words." Claude reads them when it picks up the task.
+- **Set up hourly runs so it can make progress on your tasks.** In Claude Desktop, create a scheduled task with your triage prompt and set it to run every hour. Runs happen while Claude Desktop is open and Things is running, with **Allow changes** on; a run missed while Claude Desktop was closed happens at next launch. Each run starts fresh, so put everything it needs in the prompt: which lists to check, what to file where, what to report. The schedule lives in Claude Desktop; Things MCP has no scheduler of its own.
+- **Ask it to generate prompts you can copy and paste into your coding agents.** Claude turns a to-do and its notes into a ready-to-paste prompt.
+- **Ask it to generate the prompts and hand them off to your coding agents.** In a client that can start coding sessions, such as Claude Code, Claude writes the prompt and starts the session itself. The handoff is the client's feature.
+
 ## What it looks like
 
-Hourly runs, Gmail drafts and meeting notes come from your client's scheduled tasks and its other connectors. Things MCP handles the Things side.
+The Gmail draft and the meeting notes in these examples come from Claude's other connectors. Things MCP handles everything inside Things.
 
 ### 1. Clear my Today list every hour
 
@@ -47,22 +75,7 @@ Hourly runs, Gmail drafts and meeting notes come from your client's scheduled ta
 
 ![Morning plan in Claude](docs/img/morning-plan.svg)
 
-## What it can do
-
-| Area | Examples |
-| --- | --- |
-| Find | Search to-dos, projects, areas, tags; Today, Upcoming, Logbook; date filters |
-| Plan | Create Inbox to-dos, edit titles and notes, set deadlines and dates, complete or reopen |
-| Organize | Move to-dos and projects, manage areas and tags, with a summary of what moved |
-| Checklists and templates | Checklists, project templates, duplicates, reminders |
-| Clean up | Trash, behind a separate permission, and restore from Trash |
-
-## Safe by default
-
-- Read-only on install. Writes need you to flip **Allow changes**.
-- Every edit checks the item's revision first and is refused if the item changed, so Claude doesn't write over a change you just made.
-- Trash and deletes need their own permission.
-- No Things Cloud login, no database writes, no shell access.
+> **If Things MCP is useful to you, [buy me a coffee](https://buymeacoffee.com/paul2d).**
 
 ## Requirements
 
